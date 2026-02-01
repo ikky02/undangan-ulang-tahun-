@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitation</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Georgia, serif;
+      }
+
+      body {
+        height: 100vh;
+        background: radial-gradient(#1b1025, #09000f);
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.6s;
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 14px 42px;
+        border: none;
+        border-radius: 40px;
+        font-size: 20px;
+        color: #fff;
+        background: #8e1d7d;
+        cursor: pointer;
+      }
+
+      /* ===== AMPL0P ===== */
+      .envelope {
+        position: relative;
+        width: 260px;
+        height: 200px;
+      }
+
+      .envelope img {
+        position: absolute;
+        width: 100%;
+        left: 0;
+      }
+
+      .body {
+        bottom: 0;
+        z-index: 1;
+      }
+
+      .letter {
+        bottom: 20px;
+        transform: translateY(100%);
+        transition: 1s;
+        z-index: 2;
+      }
+
+      .flap {
+        top: 0;
+        transform-origin: top;
+        transition: 1s;
+        z-index: 3;
+      }
+
+      .envelope.open .flap {
+        transform: rotateX(180deg);
+      }
+
+      .envelope.open .letter {
+        transform: translateY(-45%);
+      }
+
+      /* animasi kebuka */
+      .envelope.open .flap {
+        transform: rotateX(180deg);
+      }
+
+      /* kartu undangan */
+      .invitation {
+        width: 85%;
+        max-width: 420px;
+        border-radius: 12px;
+      }
+
+      /* ===== DESKTOP (DEFAULT) ===== */
+      .envelope {
+        width: 260px;
+        height: 200px;
+      }
+
+      .letter {
+        bottom: 20px;
+      }
+
+      .envelope.open .letter {
+        transform: translateY(-45%);
+      }
+
+      /* ===== MOBILE ===== */
+      @media (max-width: 480px) {
+        .envelope {
+          width: 200px;
+          height: 160px;
+        }
+
+        .letter {
+          bottom: 12px;
+        }
+
+        .envelope.open .letter {
+          transform: translateY(-55%);
+        }
+
+        button {
+          font-size: 16px;
+          padding: 12px 30px;
+        }
+      }
+
+      /* ===== HP SANGAT KECIL ===== */
+      @media (max-width: 360px) {
+        .envelope {
+          width: 180px;
+          height: 145px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <img src="foto slide 1.png" width="260" />
+      <button onclick="openEnvelope()">open</button>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="envelope" id="env">
+        <img src="foto slide 2.png" class="body" />
+        <img src="foto last slide2.png" class="letter" />
+        <img src="foto slide 2 amplop.png" class="flap" />
+      </div>
+      <button onclick="nextSlide()">tap to see details</button>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <img src="foto slide 3.png" class="invitation" />
+      <audio id="bgm" loop>
+        <source src="ssstik.io_1769929980581.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const audio = document.getElementById("bgm");
+      let idx = 0;
+
+      function openEnvelope() {
+        nextSlide(); // ke slide 2
+        setTimeout(() => {
+          document.getElementById("env").classList.add("open");
+        }, 300);
+      }
+
+      function nextSlide() {
+        slides[idx].classList.remove("active");
+        idx++;
+        slides[idx].classList.add("active");
+
+        // kalau sudah di slide 3 → play audio
+        if (idx === 2) {
+          audio.play().catch(() => {
+            console.log("Autoplay diblokir browser");
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
